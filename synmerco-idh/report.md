@@ -2,62 +2,21 @@
 
 Source: CMS Provider Data (data.cms.gov), dataset xubh-q36u (Hospital General Information), no key. All values below are quoted exactly as the source returns them; figures 2 decimals (half away from zero) computed from unrounded values.
 
-## Raw count excerpt
+## Raw count excerpt (A1 — verbatim from the raw HTTP response body)
 
-Response pretty-printed; the `count` field is the raw count the request returned:
+The response body is one single line of JSON; the excerpt below is copied byte-for-byte from that line, not reformatted. It is the tail of the `results` array (`"count":49`) followed by the start of the `schema` object, exactly as the server returned it:
 
 ```json
-{
-  "count": 49,
-  "results": [
-    {
-      "facility_id": "130002",
-      "facility_name": "ST LUKES MAGIC VALLEY MEDICAL CENTER",
-      "address": "801 POLE LINE ROAD WEST",
-      "citytown": "TWIN FALLS",
-      "state": "ID",
-      "zip_code": "83301",
-      "countyparish": "TWIN FALLS",
-      "telephone_number": "(208) 814-1000",
-      "hospital_type": "Acute Care Hospitals",
-      "hospital_ownership": "Voluntary non-profit - Private",
-      "emergency_services": "Yes",
-      "meets_criteria_for_birthing_friendly_designation": "Y",
-      "hospital_overall_rating": "4",
-      "hospital_overall_rating_footnote": "",
-      "mort_group_measure_count": "8",
-      "count_of_facility_mort_measures": "7",
-      "count_of_mort_measures_better": "0",
-      "count_of_mort_measures_no_different": "7",
-      "count_of_mort_measures_worse": "0",
-      "mort_group_footnote": "",
-      "safety_group_measure_count": "8",
-      "count_of_facility_safety_measures": "6",
-      "count_of_safety_measures_better": "1",
-      "count_of_safety_measures_no_different": "5",
-      "count_of_safety_measures_worse": "0",
-      "safety_group_footnote": "",
-      "readm_group_measure_count": "11",
-      "count_of_facility_readm_measures": "7",
-      "count_of_readm_measures_better": "2",
-      "count_of_readm_measures_no_different": "5",
-      "count_of_readm_measures_worse": "0",
-      "readm_group_footnote": "",
-      "pt_exp_group_measure_count": "15",
-      "count_of_facility_pt_exp_measures": "15",
-      "pt_exp_group_footnote": "",
-      "te_group_measure_count": "10",
-      "count_of_facility_te_measures": "10",
-      "te_group_footnote": ""
-    }
-  ]
-}
+asures_worse":"Not Available","readm_group_footnote":"19","pt_exp_group_measure_count":"Not Available","count_of_facility_pt_exp_measures":"Not Available","pt_exp_group_footnote":"19","te_group_measure_count":"Not Available","count_of_facility_te_measures":"Not Available","te_group_footnote":"19"}],"count":49,"schema":{"af9369a8-f9c7-53d6-8d77-dbd4bdfef5ab":{"fields":{"facility_id":{"type":"text","mysql_type":"text",
 ```
+
+Full response: 71,929 bytes, HTTP 200, `count` = 49, `results` length = 49. Content-Type of the original request was JSON; no value was added, removed or reordered.
 
 ## PROOF
 
-- Request 1: GET https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?conditions[0][property]=state&conditions[0][value]=ID&limit=500 | 2026-12-01T19:32:46Z | HTTP 200
-- First response's Date header line, copied exactly: `date: Tue, 01 Dec 2026 19:32:46 GMT`
+- Request (revision 2, re-issued to quote the raw count verbatim): GET https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0?conditions[0][property]=state&conditions[0][value]=ID&limit=500 | 2026-12-01T20:11:08Z | HTTP 200
+- First response's Date header line, copied exactly: `date: Tue, 01 Dec 2026 20:11:08 GMT`
+- Same endpoint and same result set as the original delivery: HTTP 200, 71,929 bytes, `count` = 49, 49 rows. The CSV and every tally below are unchanged and correspond to those 49 returned rows.
 
 ## Hospital table (all 49 hospitals returned, sorted by facility_id)
 
